@@ -1,0 +1,652 @@
+/* Algemene instellingen */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #222;
+    background-color: #fff;
+}
+
+/* Header */
+header {
+    width: 100%;
+    padding: 0;
+    border-bottom: 1px solid #eee;
+    background-color: #fff;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.header-links {
+    display: flex;
+    width: 25%;
+    min-height: 100px;
+    background-color: #000;
+}
+
+.header-rechts {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 35px;
+    width: 75%;
+    height: 100px;
+    padding: 0 20px;
+    background: linear-gradient(110deg, #f0f8fd, #fff);
+}
+
+/* Zwarte rijbaan */
+.header-rechts::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    right: 230px;
+    top: 0;
+    height: 100%;
+}
+
+/* Zwarte middenstrepen */
+.header-rechts::after {
+    content: "";
+    position: absolute;
+    left: 30px;
+    right: 270px;
+    top: 50%;
+    height: 3px;
+    transform: translateY(-50%);
+    background: repeating-linear-gradient(to right,
+            #222 0 20px,
+            transparent 20px 40px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 20px;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo img {
+    width: 85px;
+    height: auto;
+    display: block;
+}
+
+.logo-text {
+    border-left: 2px solid #555;
+    padding-left: 15px;
+}
+
+.logo-name {
+    color: #087bc1;
+}
+
+.header-contact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 2px 20px 2px 10px;
+    margin-left: 35px;
+    border: 1px solid #25D366;
+    border-radius: 6px;
+    background-color: white;
+    color: #222;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.header-contact svg {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+}
+
+.header-contact:hover {
+    background-color: #f0fff4;
+}
+
+/* Introductie */
+.intro {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    align-items: center;
+    padding: 40px 0;
+    background:
+        radial-gradient(circle at 5% 10%, rgba(8, 123, 193, 0.10), transparent 30%),
+        radial-gradient(circle at 95% 90%, rgba(8, 123, 193, 0.08), transparent 30%),
+        linear-gradient(135deg, #f4faff, #ffffff);
+}
+
+.intro-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 40px;
+}
+
+.intro-content h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.slogan {
+    font-size: 17px;
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.experience {
+    margin-top: 15px;
+}
+
+.experience h2 {
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.experience p {
+    font-size: 17px;
+    color: #222;
+}
+
+.experience span {
+    color: #087bc1;
+    font-weight: bold;
+}
+
+.intro-content ul {
+    list-style: none;
+}
+
+.intro-content li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+/* Slideshow */
+.intro-image {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.slideshow-container {
+    width: 65%;
+    position: relative;
+}
+
+.mySlides {
+    display: none;
+}
+
+.mySlides img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+}
+
+/* Pijltjes */
+.prev,
+.next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 14px;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    background-color: rgba(0, 0, 0, 0.5);
+    text-decoration: none;
+    user-select: none;
+    transition: 0.3s;
+}
+
+.prev {
+    left: 0;
+    border-radius: 0 4px 4px 0;
+}
+
+.next {
+    right: 0;
+    border-radius: 4px 0 0 4px;
+}
+
+.prev:hover,
+.next:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Fototeller */
+.numbertext {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 8px 12px;
+    color: white;
+    font-size: 13px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 6px 0 4px 0;
+}
+
+/* Bolletjes */
+.dots {
+    width: 65%;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.dot {
+    cursor: pointer;
+    width: 11px;
+    height: 11px;
+    background-color: #bbb;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+.dot.active,
+.dot:hover {
+    background-color: #087bc1;
+}
+
+/* Fade animatie */
+.fade {
+    animation: fade 0.8s;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Voordelen */
+.advantages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 40px 8%;
+    background-color: #f7f9fb;
+    text-align: center;
+    gap: 30px;
+}
+
+.advantage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #087bc1;
+    color: white;
+    border-radius: 50%;
+    font-size: 28px;
+}
+
+.advantage h3 {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+/* Contact */
+.contact {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    align-items: center;
+    background:
+        radial-gradient(circle at 5% 10%, rgba(8, 123, 193, 0.10), transparent 30%),
+        radial-gradient(circle at 95% 90%, rgba(8, 123, 193, 0.08), transparent 30%),
+        linear-gradient(135deg, #f4faff, #ffffff);
+}
+
+.contact-image {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: left;
+}
+
+.contact-image img {
+    width: 85%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.contact-info {
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-info h1 {
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.contact-label {
+    font-size: 13px;
+    color: #777;
+    font-weight: 600;
+}
+
+.contact-item p,
+.contact-item a {
+    font-size: 16px;
+    color: #222;
+    text-decoration: none;
+}
+
+.contact-item a:hover {
+    color: #087bc1;
+}
+
+/* Social media */
+.socials {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.socials a {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background-color: #087bc1;
+    color: white;
+    transition: 0.2s;
+}
+
+.socials a:hover {
+    background-color: #005b91;
+    transform: translateY(-3px);
+}
+
+/* Extra informatie */
+.extra-info {
+    margin-top: 30px;
+    padding: 15px 18px;
+    background-color: #f7f9fb;
+    border-left: 3px solid #087bc1;
+    border-radius: 4px;
+}
+
+.extra-info strong {
+    font-size: 14px;
+}
+
+.extra-info p {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #666;
+}
+
+/* Footer */
+footer {
+    background-color: #111;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+}
+
+/* Mobiele weergave */
+@media (max-width: 768px) {
+
+    /* Header */
+    .header-content {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .header-links {
+        width: 100%;
+        min-height: 75px;
+        justify-content: center;
+    }
+
+    .logo {
+        padding: 8px 18px;
+        font-size: 19px;
+        gap: 10px;
+    }
+
+    .logo img {
+        width: 55px;
+    }
+
+    .logo-text {
+        padding-left: 12px;
+    }
+
+    .header-rechts {
+        width: 100%;
+        height: 75px;
+        justify-content: center;
+        padding: 0 15px;
+    }
+
+    /* Rijbaan op mobiel */
+    .header-rechts::before {
+        content: "";
+        position: absolute;
+        left: 15px;
+        right: 15px;
+        top: 50%;
+        height: 28px;
+        transform: translateY(-50%);
+    }
+
+    .header-rechts::after {
+        left: 25px;
+        right: 25px;
+    }
+
+    .header-contact {
+        position: relative;
+        z-index: 1;
+        margin-left: 0;
+        padding: 5px 15px 5px 10px;
+        font-size: 14px;
+    }
+
+    .header-contact svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Introductie */
+    .intro {
+        grid-template-columns: 1fr;
+        padding: 30px 0;
+    }
+
+    .intro-content {
+        padding: 25px 22px;
+    }
+
+    .intro-label {
+        font-size: 14px;
+    }
+
+    .intro-content h1 {
+        font-size: 27px;
+        line-height: 1.3;
+        margin-bottom: 12px;
+    }
+
+    .slogan {
+        font-size: 15px;
+        line-height: 1.5;
+        margin-bottom: 20px;
+    }
+
+    .intro-content li {
+        font-size: 14px;
+        gap: 9px;
+        margin-bottom: 12px;
+    }
+
+    .intro-content li svg {
+        flex-shrink: 0;
+    }
+
+    .intro-image {
+        justify-content: center;
+        align-items: center;
+        padding: 0 22px;
+    }
+
+    .slideshow-container {
+        width: 85%;
+        max-width: 400px;
+    }
+
+    .dots {
+        width: 85%;
+        max-width: 400px;
+    }
+
+    .experience {
+        margin-top: 10px;
+    }
+
+    .experience h2 {
+        font-size: 19px;
+    }
+
+    .experience p {
+        font-size: 15px;
+    }
+
+    /* Voordelen */
+    .advantages {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 30px 12px;
+        gap: 10px;
+    }
+
+    .advantage {
+        gap: 10px;
+    }
+
+    .icon {
+        width: 50px;
+        height: 50px;
+        font-size: 23px;
+    }
+
+    .advantage h3 {
+        font-size: 13px;
+        line-height: 1.3;
+    }
+
+    /* Contact */
+    .contact {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-image {
+        height: 230px;
+    }
+
+    .contact-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .contact-info {
+        padding: 30px 22px;
+    }
+
+    .contact-info h1 {
+        font-size: 27px;
+        margin-bottom: 25px;
+    }
+
+    .contact-details {
+        gap: 18px;
+    }
+
+    .contact-item {
+        gap: 6px;
+    }
+
+    .contact-item p,
+    .contact-item a {
+        font-size: 15px;
+    }
+
+    .socials {
+        margin-top: 22px;
+    }
+
+    .extra-info {
+        margin-top: 25px;
+        padding: 14px;
+    }
+
+    /* Footer */
+    footer {
+        padding: 18px 10px;
+        font-size: 12px;
+    }
+}
