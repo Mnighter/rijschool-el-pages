@@ -185,12 +185,12 @@
                 <div class="contact-details">
                     <div class="contact-item">
                         <span class="contact-label">Telefoon</span>
-                        <a href="tel:0031650223573">0031650223573</a>
+                        <a id="phone-link"></a>
                     </div>
 
                     <div class="contact-item">
                         <span class="contact-label">E-mail</span>
-                        <a href="mailto:E-L076@outlook.com">E-L076@outlook.com</a>
+                        <a id="email-link"></a>
                     </div>
 
                     <div class="contact-item">
@@ -236,6 +236,18 @@
     </footer>
 
     <script>
+        const contactNumber = String.fromCharCode(48, 48, 51, 49, 54, 53, 48, 50, 50, 51, 53, 55, 51);
+        const emailAddress = String.fromCharCode(69, 45, 76, 48, 55, 54, 64, 111, 117, 116, 108, 111, 111, 107, 46, 99, 111, 109);
+
+        const phoneLink = document.getElementById("phone-link");
+        phoneLink.href = "tel:" + contactNumber;
+        phoneLink.textContent = contactNumber;
+        phoneLink.setAttribute("aria-label", "Bel Rijschool EL");
+
+        const emailLink = document.getElementById("email-link");
+        emailLink.href = "mailto:" + emailAddress;
+        emailLink.textContent = emailAddress;
+        emailLink.setAttribute("aria-label", "E-mail Rijschool EL");
         let slideIndex = 1;
         let slideTimer;
 
