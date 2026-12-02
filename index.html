@@ -39,11 +39,14 @@
         <section class="intro">
             <div class="intro-content">
                 <h1>Welkom bij Rijschool E-L</h1>
-
-                <p class="slogan">
-                    De VIP rijopleiding voor jou met de gezellige en leerzame stijlvolle rijlessen!
-                    Bij ons schijnt de zon altijd meld je snel aan en start binnen enkele dagen met lessen
-                </p>
+                <div class="slogan">
+                    <p>
+                        De VIP rijopleiding voor jou met de gezellige en leerzame stijlvolle rijlessen!
+                    </p>
+                    <p>
+                        Bij ons schijnt de zon altijd, meld je snel aan en start binnen enkele dagen.
+                    </p>
+                </div>
 
                 <ul>
                     <li>
@@ -51,7 +54,7 @@
                             <path d="M4 12.6111L8.92308 17.5L20 6.5" stroke="#087bc1" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
-                        Betaling in termijnen mogelijk
+                        Betaling in termijnen
                     </li>
                     <li>
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -79,7 +82,7 @@
                             <path d="M4 12.6111L8.92308 17.5L20 6.5" stroke="#087bc1" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
-                        Lessen in de avonden en weekenden mogelijk
+                        Lessen in de avonden en weekenden
                     </li>
                     <li>
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -93,7 +96,7 @@
                             <path d="M4 12.6111L8.92308 17.5L20 6.5" stroke="#087bc1" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
-                        Spoedcursus mogelijk
+                        Spoedcursus
                     </li>
                     <li>
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -102,9 +105,23 @@
                         </svg>
                         Losse lessen en lespakketten
                     </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M4 12.6111L8.92308 17.5L20 6.5" stroke="#087bc1" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        Motor en scooter rijbewijs
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M4 12.6111L8.92308 17.5L20 6.5" stroke="#087bc1" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        Rijlessen vanaf 16,5 jaar
+                    </li>
                 </ul>
                 <div class="experience">
-                    <h2>Meer dan 15 jaar ervaring!</h2>
+                    <h2>Sinds 2010 meer dan 15 jaar ervaring!</h2>
                     <p>
                         <span>Goedkoper</span> kan wel, maar beter niet!
                     </p>
@@ -116,18 +133,23 @@
                 <div class="slideshow-container">
 
                     <div class="mySlides fade">
-                        <div class="numbertext">1 / 3</div>
+                        <div class="numbertext">1 / 4</div>
                         <img src="images/Volledige-auto.jpg" alt="Geslaagde leerling 1">
                     </div>
 
                     <div class="mySlides fade">
-                        <div class="numbertext">2 / 3</div>
+                        <div class="numbertext">2 / 4</div>
                         <img src="images/Volledige-auto2.jpg" alt="Geslaagde leerling 2">
                     </div>
 
                     <div class="mySlides fade">
-                        <div class="numbertext">3 / 3</div>
+                        <div class="numbertext">3 / 4</div>
                         <img src="images/Volledige-auto3.jpg" alt="Geslaagde leerling 3">
+                    </div>
+
+                    <div class="mySlides fade">
+                        <div class="numbertext">4 / 4</div>
+                        <img src="images/cbr-foto.jpg" alt="Cbr foto">
                     </div>
 
                     <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
@@ -139,6 +161,7 @@
                     <span class="dot" onclick="currentSlide(1)"></span>
                     <span class="dot" onclick="currentSlide(2)"></span>
                     <span class="dot" onclick="currentSlide(3)"></span>
+                    <span class="dot" onclick="currentSlide(4)"></span>
                 </div>
 
             </div>
@@ -247,7 +270,7 @@
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Rijschool EL. Alle rechten voorbehouden.</p>
+        <p>&copy; <span id="current-year">2026</span> Rijschool EL. Alle rechten voorbehouden.</p>
     </footer>
 
     <script>
@@ -263,6 +286,9 @@
         emailLink.href = "mailto:" + emailAddress;
         emailLink.textContent = emailAddress;
         emailLink.setAttribute("aria-label", "E-mail Rijschool EL");
+        const currentYear = document.getElementById("current-year");
+        currentYear.textContent = new Date().getFullYear();
+
         let slideIndex = 1;
         let slideTimer;
 
@@ -337,4 +363,3 @@
 </body>
 
 </html>
-
