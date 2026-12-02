@@ -195,7 +195,7 @@ header {
 
 .slideshow-container {
     width: 65%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 4 / 5;
     position: relative;
     overflow: hidden;
     border-radius: 6px;
@@ -671,5 +671,6 @@ footer {
         font-size: 12px;
     }
 }
+
 
 
