@@ -65,9 +65,10 @@ header {
     top: 50%;
     height: 3px;
     transform: translateY(-50%);
-    background: repeating-linear-gradient(to right,
-            #222 0 20px,
-            transparent 20px 40px);
+    background-image: linear-gradient(to right, #222 0 20px, transparent 20px 40px);
+    background-size: 40px 3px;
+    background-repeat: repeat-x;
+    background-position: left center;
 }
 
 .logo {
@@ -670,4 +671,5 @@ footer {
         font-size: 12px;
     }
 }
+
 
