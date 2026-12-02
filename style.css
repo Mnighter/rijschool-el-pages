@@ -313,6 +313,13 @@ header {
     gap: 15px;
 }
 
+.icon svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+    flex-shrink: 0;
+}
+
 .icon {
     width: 65px;
     height: 65px;
@@ -592,7 +599,14 @@ footer {
         gap: 10px;
     }
 
-    .icon {
+    .icon svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+    flex-shrink: 0;
+}
+
+.icon {
         width: 50px;
         height: 50px;
         font-size: 23px;
@@ -656,3 +670,4 @@ footer {
         font-size: 12px;
     }
 }
+
