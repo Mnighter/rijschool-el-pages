@@ -96,6 +96,10 @@ header {
 .logo-name {
     color: #087bc1;
 }
+.brand-dash {
+    display: inline-block;
+    transform: translateY(-0.1em);
+}
 
 .header-contact {
     display: flex;
@@ -699,5 +703,6 @@ footer {
         font-size: 12px;
     }
 }
+
 
 
